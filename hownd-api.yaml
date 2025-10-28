@@ -1,0 +1,103 @@
+openapi: 3.0.4
+info:
+  title: Hownd Public API
+  version: 1.0.0
+  description: An OpenAPI specification for the Hownd public API `/zip` endpoint.
+servers:
+  - url: https://public-api.hownd.com
+paths:
+  /zip:
+    post:
+      summary: Get deals by postal code
+      description: Returns deals within a given distance of a postal code.
+      operationId: getDealsByZip
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                dist:
+                  type: integer
+                  description: Distance radius in miles.
+                postalCode:
+                  type: integer
+                  description: Postal code to search within.
+              required:
+                - dist
+                - postalCode
+            example:
+              dist: 50
+              postalCode: 85284
+      responses:
+        '200':
+          description: Successful response containing a list of deals.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/DealsIndexElement'
+components:
+  schemas:
+    DealsIndexElement:
+      type: object
+      title: DealsIndexElement
+      additionalProperties: false
+      properties:
+        BusinessName:
+          type: string
+        Category:
+          $ref: '#/components/schemas/Category'
+        Description:
+          type: string
+        DistanceInMiles:
+          type: string
+        ID:
+          type: integer
+        ImageURL:
+          type: string
+          format: uri
+          description: HTTPS URL pointing to an image file (.jpeg, .jpg, or .png).
+        Latitude:
+          type: string
+        Longitude:
+          type: string
+        Title:
+          type: string
+        Type:
+          $ref: '#/components/schemas/Type'
+        UpdatedAt:
+          type: string
+          format: date-time
+        URL:
+          type: string
+          format: uri
+          description: HTTPS URL for the deal.
+      required:
+        - BusinessName
+        - Category
+        - Description
+        - DistanceInMiles
+        - ID
+        - ImageURL
+        - Latitude
+        - Longitude
+        - Title
+        - Type
+        - URL
+        - UpdatedAt
+    Category:
+      type: string
+      title: Category
+      enum:
+        - Things to Do
+        - Health & Beauty
+        - Food & Drinks
+    Type:
+      type: string
+      title: Type
+      enum:
+        - collector
+        - buy-now
