@@ -1,10 +1,13 @@
 openapi: 3.0.4
 info:
   title: Hownd Public API
-  version: 1.0.0
-  description: An OpenAPI specification for the Hownd public API `/zip` endpoint.
+  version: 1.1.0
+  description: >
+    An OpenAPI specification for the Hownd public API endpoints `/zip` and `/buy-nows/{id}/content`.
+
 servers:
   - url: https://public-api.hownd.com
+
 paths:
   /zip:
     post:
@@ -39,6 +42,29 @@ paths:
                 type: array
                 items:
                   $ref: '#/components/schemas/DealsIndexElement'
+
+  /buy-nows/{id}/content:
+    get:
+      summary: Get campaign details by deal ID
+      description: >
+        Returns full campaign details for a specific "buy-now" deal.  
+        The `id` parameter is obtained from the `ID` field in the `/zip` endpoint response.
+      operationId: getBuyNowContent
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+          description: The numeric ID of the deal.
+      responses:
+        '200':
+          description: Successful response containing campaign details.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DealsCampaign'
+
 components:
   schemas:
     DealsIndexElement:
@@ -88,6 +114,7 @@ components:
         - Type
         - URL
         - UpdatedAt
+
     Category:
       type: string
       title: Category
@@ -95,9 +122,312 @@ components:
         - Things to Do
         - Health & Beauty
         - Food & Drinks
+
     Type:
       type: string
       title: Type
       enum:
         - collector
         - buy-now
+
+    DealsCampaign:
+      type: object
+      title: DealsCampaign
+      additionalProperties: false
+      properties:
+        Business:
+          $ref: '#/components/schemas/Business'
+        ChargeServiceFee:
+          type: boolean
+        CollectSubscriberPhone:
+          type: boolean
+        Description:
+          type: string
+        DiscountShown:
+          type: boolean
+        EnableMobileCallNow:
+          type: boolean
+        ExpirationDate:
+          type: 'null'
+        ExpirationDurationInDays:
+          type: integer
+        FinePrint:
+          type: array
+          items:
+            type: string
+        FinishAt:
+          type: 'null'
+        GiftingEnabled:
+          type: boolean
+        ID:
+          type: integer
+        IframeURL:
+          type: string
+        ImageURL:
+          type: string
+          format: uri
+        Locations:
+          type: array
+          items:
+            $ref: '#/components/schemas/Location'
+        MakeSubscriberPhoneMandatory:
+          type: boolean
+        Name:
+          type: string
+        Options:
+          type: array
+          items:
+            $ref: '#/components/schemas/Option'
+        PostPurchaseMessage:
+          type: string
+        PromotionID:
+          type: integer
+        ServiceFees:
+          type: array
+          items:
+            $ref: '#/components/schemas/ServiceFee'
+        SharingEnabled:
+          type: boolean
+        StartArt:
+          type: string
+          format: date-time
+        Status:
+          type: string
+        StripeConnectEnabled:
+          type: boolean
+        Theme:
+          type: string
+        ThemeOverride:
+          $ref: '#/components/schemas/ThemeOverride'
+        Title:
+          type: string
+      required:
+        - Business
+        - ChargeServiceFee
+        - CollectSubscriberPhone
+        - Description
+        - DiscountShown
+        - EnableMobileCallNow
+        - ExpirationDate
+        - ExpirationDurationInDays
+        - FinePrint
+        - FinishAt
+        - GiftingEnabled
+        - ID
+        - IframeURL
+        - ImageURL
+        - Locations
+        - MakeSubscriberPhoneMandatory
+        - Name
+        - Options
+        - PostPurchaseMessage
+        - PromotionID
+        - ServiceFees
+        - SharingEnabled
+        - StartArt
+        - Status
+        - StripeConnectEnabled
+        - Theme
+        - ThemeOverride
+        - Title
+
+    Business:
+      type: object
+      title: Business
+      additionalProperties: false
+      properties:
+        About:
+          type: string
+        Address1:
+          type: string
+        Address2:
+          type: string
+        AdministrativeArea:
+          type: string
+        CSFMaxInCents:
+          type: 'null'
+        CSFMultiplier:
+          type: string
+        DefaultLocale:
+          type: string
+        Email:
+          type: string
+        HideConfirmationCode:
+          type: boolean
+        Hours:
+          $ref: '#/components/schemas/Hours'
+        ID:
+          type: integer
+        Locality:
+          type: string
+        LogoURL:
+          type: string
+          format: uri
+        Name:
+          type: string
+        PaymentEnabled:
+          type: boolean
+        Phone:
+          type: string
+        PostalCode:
+          type: string
+        Status:
+          type: string
+        Website:
+          type: string
+          format: uri
+      required:
+        - About
+        - Address1
+        - Address2
+        - AdministrativeArea
+        - CSFMaxInCents
+        - CSFMultiplier
+        - DefaultLocale
+        - Email
+        - HideConfirmationCode
+        - Hours
+        - ID
+        - Locality
+        - LogoURL
+        - Name
+        - PaymentEnabled
+        - Phone
+        - PostalCode
+        - Status
+        - Website
+
+    Hours:
+      type: object
+      title: Hours
+      additionalProperties: false
+      properties:
+        Sunday:
+          type: string
+        Monday:
+          type: string
+        Tuesday:
+          type: string
+        Wednesday:
+          type: string
+        Thursday:
+          type: string
+        Friday:
+          type: string
+        Saturday:
+          type: string
+      required:
+        - Friday
+        - Monday
+        - Saturday
+        - Sunday
+        - Thursday
+        - Tuesday
+        - Wednesday
+
+    Location:
+      type: object
+      title: Location
+      additionalProperties: false
+      properties:
+        Address1:
+          type: string
+        Address2:
+          type: string
+        AdministrativeArea:
+          type: string
+        BusinessName:
+          type: string
+        CampaignID:
+          type: integer
+        Locality:
+          type: string
+        PostalCode:
+          type: string
+      required:
+        - Address1
+        - Address2
+        - AdministrativeArea
+        - BusinessName
+        - CampaignID
+        - Locality
+        - PostalCode
+
+    Option:
+      type: object
+      title: Option
+      additionalProperties: false
+      properties:
+        CanSplitGifts:
+          type: boolean
+        CurrentPrice:
+          type: string
+        ID:
+          type: integer
+        LimitedQuantity:
+          type: boolean
+        MaximumPerSubscriber:
+          type: string
+        MaximumTotal:
+          type: integer
+        Name:
+          type: string
+        OriginalPrice:
+          type: string
+        Position:
+          type: integer
+        Products:
+          type: array
+          items: {}
+        PurchasedQuantity:
+          type: integer
+        UseVoucherCode:
+          type: boolean
+      required:
+        - CanSplitGifts
+        - CurrentPrice
+        - ID
+        - LimitedQuantity
+        - MaximumPerSubscriber
+        - MaximumTotal
+        - Name
+        - OriginalPrice
+        - Position
+        - Products
+        - PurchasedQuantity
+        - UseVoucherCode
+
+    ServiceFee:
+      type: object
+      title: ServiceFee
+      additionalProperties: false
+      properties:
+        Fee:
+          type: integer
+        Max:
+          type: integer
+        Min:
+          type: integer
+      required:
+        - Fee
+        - Max
+        - Min
+
+    ThemeOverride:
+      type: object
+      title: ThemeOverride
+      additionalProperties: false
+      properties:
+        Active:
+          type: boolean
+        Background:
+          type: string
+        ButtonEnd:
+          type: string
+        ButtonStart:
+          type: string
+      required:
+        - Active
+        - Background
+        - ButtonEnd
+        - ButtonStart
