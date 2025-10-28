@@ -5,6 +5,10 @@ info:
   description: >
     An OpenAPI specification for the Hownd public API endpoints `/zip` and `/buy-nows/{id}/content`.
 
+    ## Domains
+    - **API Server**: public-api.hownd.com
+    - **CDN**: cdn.hownd.com (images and assets)
+
 servers:
   - url: https://public-api.hownd.com
 
@@ -85,7 +89,10 @@ components:
         ImageURL:
           type: string
           format: uri
-          description: HTTPS URL pointing to an image file (.jpeg, .jpg, or .png).
+          description: >
+            HTTPS URL pointing to an image file (.jpeg, .jpg, or .png).
+            Images are served from the CDN domain (cdn.hownd.com).
+          example: https://cdn.hownd.com/images/Business-123-example.jpg
         Latitude:
           type: string
         Longitude:
