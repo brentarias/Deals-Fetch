@@ -1,0 +1,36 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            // Launch the Next.js app in the 'fetch-my-deals' subfolder
+            "type": "node-terminal",
+            "request": "launch",
+            "name": "Next.js: dev server",
+            "cwd": "${workspaceFolder}/fetch-my-deals",
+            "command": "npm run dev",
+            "skipFiles": [
+                "<node_internals>/**"
+            ]
+        },        
+        {
+            // Run whichever script is currently open in the editor
+            "type": "node",
+            "request": "launch",
+            "name": "Run Active File",
+            "program": "${file}",
+            "skipFiles": [
+                "<node_internals>/**"
+            ]
+        },
+        {
+            "name": "Next.js: debug server-side",
+            "type": "node",
+            "request": "launch",
+            "program": "${workspaceFolder}/fetch-my-deals/node_modules/.bin/next",
+            "args": ["dev"],
+            "cwd": "${workspaceFolder}/fetch-my-deals",
+            "console": "integratedTerminal",
+            "skipFiles": ["<node_internals>/**"]
+        }
+    ]
+}

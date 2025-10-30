@@ -1,0 +1,37 @@
+# Speckit Constitution
+
+## Code Quality Principles
+
+1. Write clean, readable, and maintainable code following established best practices.
+2. Follow consistent coding standards and conventions across the entire codebase.
+3. Use meaningful, descriptive variable and function names that clearly convey purpose.
+4. Avoid code duplication through proper abstraction and modular design.
+5. Implement comprehensive error handling and logging for robust application behavior.
+6. Regularly refactor code to improve maintainability and reduce technical debt.
+
+## Testing Standards
+
+1. Write unit tests for all public functions and critical business logic.
+2. Maintain high test coverage (>80%) across the application.
+3. Implement integration tests for critical user workflows and API endpoints.
+4. Automate testing within the CI/CD pipeline with no regressions allowed.
+5. Test edge cases, error scenarios, and boundary conditions thoroughly.
+6. Use test-driven development (TDD) for new features when appropriate.
+
+## User Experience Consistency
+
+1. Maintain consistent UI/UX design language across all platforms and devices.
+2. Strictly follow the established design system and component library.
+3. Ensure compliance with accessibility standards (WCAG 2.1 AA minimum).
+4. Provide consistent navigation patterns and interaction behaviors.
+5. Conduct regular usability testing with real users to validate consistency.
+6. Document and enforce UI/UX guidelines for all team members.
+
+## Performance Requirements
+
+1. Optimize for fast initial load times (<2 seconds on standard connections).
+2. Minimize resource usage through efficient algorithms and data structures.
+3. Implement appropriate caching strategies for static and dynamic content.
+4. Monitor and track key performance metrics (Core Web Vitals, API response times).
+5. Design for horizontal scalability to handle increased user load.
+6. Regularly audit and optimize database queries and external API calls.

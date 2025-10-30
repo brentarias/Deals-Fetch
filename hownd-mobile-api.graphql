@@ -1,0 +1,353 @@
+schema {
+  query: Query
+  mutation: Mutation
+}
+
+scalar Date
+scalar DateTime
+
+type Query {
+  consumer: Consumer
+  campaigns(latitude: Float, longitude: Float): [Campaign!]!
+  campaign(id: ID!): Campaign!
+  serviceFeeInCents(campaignId: ID!, subtotalInCents: Int!): Int!
+  timeout(timeout: Int!): Int!
+}
+
+type Mutation {
+  consumerRegister(input: ConsumerRegisterInput!): ConsumerRegisterPayload
+  consumerResendConfirmation(input: ConsumerResendConfirmationInput!): ConsumerResendConfirmationPayload
+  consumerSignin(input: ConsumerSigninInput!): ConsumerSigninPayload
+  consumerUpdate(input: ConsumerUpdateInput!): ConsumerUpdatePayload
+  consumerEmailUpdate(input: ConsumerEmailUpdateInput!): ConsumerEmailUpdatePayload
+  consumerPasswordReset(input: ConsumerPasswordResetInput!): ConsumerPasswordResetPayload
+  redeemableActivate(input: RedeemableActivateInput!): RedeemableActivatePayload
+  tokenRefresh(input: TokenRefreshInput!): TokenRefreshPayload
+  promotionPurchase(input: PromotionPurchaseInput!): PromotionPurchasePayload
+  couponClaim(input: CouponClaimInput!): CouponClaimPayload
+  couponDeleteClaim(input: CouponDeleteClaimInput!): CouponDeleteClaimPayload
+  consumerPasswordUpdate(input: ConsumerPasswordUpdateInput!): ConsumerPasswordUpdatePayload
+  redeem(input: RedeemInput!): RedeemPayload
+}
+
+type Consumer {
+  address: Address
+  badges: [Badge!]!
+  birthdate: String
+  confirmedAt: DateTime
+  email: String!
+  firstName: String
+  id: ID!
+  lastName: String
+  pendingEmail: String
+  phone: String
+  visitCount: Int
+}
+
+type Address {
+  city: String
+  country: String
+  state: String
+  streetAddress: String
+  streetAddress2: String
+  zipCode: String
+}
+
+type Badge {
+  id: ID!
+  requiredVisits: Int!
+  text: String!
+}
+
+type Campaign {
+  coupon: Coupon
+  finishAt: DateTime
+  id: ID!
+  isClaimed: Boolean
+  merchant: Merchant!
+  name: String!
+  promotion: Promotion
+  startAt: DateTime
+  status: String!
+  type: String!
+}
+
+type Merchant {
+  about: String
+  activationRadiusInMeters: Int
+  address1: String
+  address2: String
+  city: String
+  country: String
+  externalEmail: String
+  hours: [Hours!]
+  id: ID!
+  latitude: Float
+  longitude: Float
+  name: String!
+  phone: String
+  state: String
+  website: String
+  zip: String
+}
+
+type Hours {
+  close: String
+  closeShift2: String
+  dayOfWeek: String
+  open: String
+  openShift2: String
+  splitShift: Boolean
+}
+
+type Coupon {
+  campaignId: Int!
+  claims: [Claim!]
+  collectPhone: Boolean
+  description: String!
+  expirationDurationInDays: Int
+  expiresAt: DateTime
+  finePrint: [String!]
+  id: ID!
+  imageUrl: String
+  maxQuantityAvailable: Int
+  option: String
+  postPurchaseMessage: String
+  requirePhone: Boolean
+  title: String!
+}
+
+type Claim {
+  activatedAt: DateTime
+  barcodeImageUrl: String
+  claimedAt: DateTime!
+  confirmationNumber: String
+  expiresAt: DateTime
+  id: ID!
+  isDeleted: Boolean
+  redeemedAt: DateTime
+}
+
+type Promotion {
+  campaignId: Int!
+  collectPhone: Boolean
+  description: String!
+  expirationDurationInDays: Int
+  expiresAt: DateTime
+  finePrint: [String!]
+  giftingEnabled: Boolean
+  id: ID!
+  imageUrl: String
+  postPurchaseMessage: String
+  purchaseOptions: [PurchaseOption!]
+  requirePhone: Boolean
+  reservations: [Reservation!]
+  sharingEnabled: Boolean
+  title: String!
+}
+
+type PurchaseOption {
+  availableQuantity: Int
+  currentPrice: Float!
+  id: ID!
+  limitedQuantity: Boolean!
+  maximumPerSubscriber: Int
+  maxQuantityAvailable: Int
+  name: String!
+  originalPrice: Float!
+  position: Int!
+  primary: Boolean!
+  promotionId: Int!
+}
+
+type Reservation {
+  chargeAmount: Float!
+  id: ID!
+  purchasedAt: DateTime!
+  purchaseItems: [PurchaseItem!]!
+  status: String!
+}
+
+type PurchaseItem {
+  activatedAt: DateTime
+  barcodeImageUrl: String
+  confirmationNumber: String
+  id: ID!
+  originalPrice: Float!
+  purchaseOptionId: Int!
+  redeemedAt: DateTime
+  refundedAt: DateTime
+  status: String!
+  title: String!
+  unitPrice: Float!
+}
+
+input ConsumerRegisterInput {
+  attributes: ConsumerRegisterInputType!
+}
+
+input ConsumerRegisterInputType {
+  email: String!
+  firstName: String!
+  lastName: String!
+  password: String!
+  passwordConfirmation: String!
+}
+
+input ConsumerResendConfirmationInput {
+  email: String!
+}
+
+input ConsumerSigninInput {
+  credentials: ConsumerSigninInputType!
+}
+
+input ConsumerSigninInputType {
+  allowPendingConfirmation: Boolean
+  email: String!
+  password: String!
+}
+
+input ConsumerUpdateInput {
+  attributes: ConsumerUpdateInputType!
+}
+
+input ConsumerUpdateInputType {
+  addressAttributes: AddressInputType
+  birthdate: Date
+  firstName: String
+  lastName: String
+  phone: String
+}
+
+input ConsumerEmailUpdateInput {
+  email: String!
+}
+
+input ConsumerPasswordResetInput {
+  email: String!
+}
+
+input RedeemableActivateInput {
+  activation: RedeemableActivationInputType!
+}
+
+input RedeemableActivationInputType {
+  activatableId: Int!
+  campaignId: Int!
+  latitude: Float
+  longitude: Float
+}
+
+input TokenRefreshInput {
+  token: String!
+}
+
+input PromotionPurchaseInput {
+  attributes: PromotionPurchaseInputType!
+}
+
+input PromotionPurchaseInputType {
+  campaignId: Int!
+  deliverGiftAt: DateTime
+  giftMessage: String
+  items: [PurchaseItemInputType!]!
+  phoneNumber: String
+  recipientEmail: String
+  recipientName: String
+  stripeToken: String!
+}
+
+input CouponClaimInput {
+  attributes: CouponClaimInputType!
+}
+
+input CouponClaimInputType {
+  campaignId: Int!
+  phoneNumber: String
+}
+
+input CouponDeleteClaimInput {
+  claimId: Int!
+}
+
+input ConsumerPasswordUpdateInput {
+  currentPassword: String!
+  newPassword: String!
+}
+
+input RedeemInput {
+  redemption: RedeemableActivationInputType!
+}
+
+input AddressInputType {
+  city: String
+  country: String
+  state: String
+  streetAddress: String
+  streetAddress2: String
+  zipCode: String
+}
+
+input PurchaseItemInputType {
+  optionId: Int!
+  quantity: Int!
+}
+
+type ConsumerRegisterPayload {
+  consumer: Consumer
+  token: String
+}
+
+type ConsumerResendConfirmationPayload {
+  confirmationSent: Boolean!
+}
+
+type ConsumerSigninPayload {
+  pendingConfirmation: Boolean!
+  token: String!
+}
+
+type ConsumerUpdatePayload {
+  consumer: Consumer!
+}
+
+type ConsumerEmailUpdatePayload {
+  confirmationSent: Boolean!
+}
+
+type ConsumerPasswordResetPayload {
+  passwordResetSent: Boolean!
+}
+
+type RedeemableActivatePayload {
+  activatedAt: DateTime!
+  isContinuationOfCurrentVisit: Boolean!
+  visitCount: Int!
+}
+
+type TokenRefreshPayload {
+  token: String!
+}
+
+type PromotionPurchasePayload {
+  reservation: Reservation!
+}
+
+type CouponClaimPayload {
+  claim: Claim!
+}
+
+type CouponDeleteClaimPayload {
+  claim: Claim!
+}
+
+type ConsumerPasswordUpdatePayload {
+  passwordUpdated: Boolean!
+}
+
+type RedeemPayload {
+  isContinuationOfCurrentVisit: Boolean!
+  redeemedAt: DateTime!
+  visitCount: Int!
+}
