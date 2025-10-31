@@ -1,4 +1,23 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app). More broadly, an attempt was made to create this
+app from scratch using Kilo Code and Github "Spec Kit". Thus the
+presence of the `speckit.constitution` at repo root. Nevertheless 
+Kilo Code, in "architect" prompt mode, somehow pre-empted Spec Kit 
+during the `/speckkit.specify` command and generated
+the whole app on its own. Face palm? Regardless, there are two 
+specs that were separately craeted to represent backend interfaces, 
+these are:
+
+| File | Type |
+|-----------|-----------|
+| hownd-api.yaml   | OpenAPI Spec    |
+| hownd-mobile-api.graphql   | SDL    |
+
+The `hownd-api.yaml` file was critical for enabling the AI to generate the app in one swoop.  The other spec isn't needed, as it represents the Hownd
+mobile GraphQL schema. However, it is here for completeness.  Also, at this
+time, it is not proven that the SDL file is correct (though it very likely is).
+
+The app uses client-side rendering (CSR), and styling is based
+on Tailwind.
 
 ## Getting Started
 
